@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مجموعة حمد بن راشد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;--gold-light:#E8C97A;--gold-dark:#8B6914;
+  --navy:#0D1B2A;--navy-mid:#1A2E45;--navy-light:#243B55;
+  --cream:#F8F4ED;--cream-dark:#EDE7D9;
+  --text-dark:#1A1A2E;--text-mid:#4A4A6A;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--navy);color:#fff;overflow-x:hidden}
+ 
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4rem;background:rgba(13,27,42,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.2);transition:padding 0.3s}
+.nav-logo{display:flex;align-items:center;gap:1rem;text-decoration:none}
+.logo-emblem{width:48px;height:48px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--gold);font-weight:900;transform:rotate(45deg)}
+.logo-emblem span{transform:rotate(-45deg);display:block}
+.logo-text{color:#fff;font-size:1.05rem;font-weight:700;line-height:1.2}
+.logo-text small{display:block;color:var(--gold);font-size:0.62rem;font-weight:400;letter-spacing:3px;text-transform:uppercase}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.9rem;font-weight:500;letter-spacing:0.5px;transition:color 0.3s;position:relative;padding-bottom:4px}
+.nav-links a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:1px;background:var(--gold);transition:width 0.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%;left:0}
+.nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:0.6rem 1.8rem;font-family:'Tajawal',sans-serif;font-size:0.85rem;cursor:pointer;transition:all 0.3s;letter-spacing:1px}
+.nav-cta:hover{background:var(--gold);color:var(--navy)}
+ 
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:0 4rem 10rem}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0D1B2A 0%,#1A2E45 55%,#0D1B2A 100%)}
+.hero-grid{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(201,168,76,0.025) 0px,rgba(201,168,76,0.025) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(-45deg,rgba(201,168,76,0.025) 0px,rgba(201,168,76,0.025) 1px,transparent 1px,transparent 60px)}
+.hero-orb{position:absolute;left:-150px;top:50%;transform:translateY(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.07) 0%,transparent 70%);animation:pulse 7s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:translateY(-50%) scale(1);opacity:.6}50%{transform:translateY(-50%) scale(1.12);opacity:1}}
+.hero-content{position:relative;z-index:2;max-width:680px;animation:fadeUp 1s ease forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.hero-tag{display:inline-flex;align-items:center;gap:.8rem;color:var(--gold);font-size:.78rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1.5rem}
+.hero-tag::before,.hero-tag::after{content:'';display:block;width:28px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(3rem,6vw,5.5rem);font-weight:900;line-height:1.05;margin-bottom:.5rem}
+.hero h1 .gold{color:var(--gold)}
+.hero-sub{font-size:1.1rem;color:rgba(255,255,255,0.55);line-height:1.85;margin-bottom:2.5rem;max-width:520px;font-weight:300}
+.hero-btns{display:flex;gap:1.2rem;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--navy);border:none;padding:.9rem 2.5rem;font-family:'Tajawal',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:.9rem 2.5rem;font-family:'Tajawal',sans-serif;font-size:.95rem;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.stats-bar{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(201,168,76,0.15);z-index:2}
+.stat{background:rgba(13,27,42,.92);padding:1.5rem 2rem;text-align:center;transition:background .3s}
+.stat:hover{background:rgba(26,46,69,.95)}
+.stat-n{font-size:2.2rem;font-weight:900;color:var(--gold);display:block;line-height:1}
+.stat-l{font-size:.75rem;color:rgba(255,255,255,.45);margin-top:.4rem;letter-spacing:1px}
+ 
+section{padding:6rem 4rem}
+.stag{color:var(--gold);font-size:.75rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.8rem}
+.stag::before{content:'';display:block;width:22px;height:1px;background:var(--gold)}
+.stag.center{justify-content:center}
+.stag.center::before,.stag.center::after{content:'';display:block;width:22px;height:1px;background:var(--gold)}
+.stag.dark{color:var(--gold-dark)}
+.stag.dark::before{background:var(--gold-dark)}
+.sec-title{font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.15;margin-bottom:1.2rem}
+ 
+/* ABOUT */
+.about{background:var(--cream);color:var(--text-dark)}
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1200px;margin:0 auto}
+.about-text{font-size:1rem;line-height:1.9;color:var(--text-mid);font-weight:300;margin-top:1rem}
+.about-card{background:var(--navy);padding:3rem;position:relative;overflow:hidden}
+.about-card::before{content:'';position:absolute;top:0;right:0;width:55%;height:4px;background:var(--gold)}
+.quote{font-family:'Playfair Display',serif;font-size:1.25rem;font-style:italic;color:rgba(255,255,255,.85);line-height:1.75;margin-bottom:2rem}
+.card-author{display:flex;align-items:center;gap:1rem}
+.avatar{width:52px;height:52px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;color:var(--gold)}
+.au-name{color:#fff;font-weight:700;font-size:.95rem}
+.au-title{color:rgba(255,255,255,.45);font-size:.78rem;margin-top:2px}
+.corner{position:absolute;bottom:-18px;left:-18px;width:72px;height:72px;border:2px solid var(--gold);opacity:.25}
+ 
+/* SECTORS */
+.sectors{background:var(--navy-mid)}
+.sec-head{max-width:580px;margin:0 auto 3.5rem;text-align:center}
+.sectors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,.1);max-width:1200px;margin:0 auto}
+.sec-card{background:var(--navy);padding:2.5rem;position:relative;overflow:hidden;cursor:pointer;transition:background .4s}
+.sec-card::after{content:'';position:absolute;bottom:0;right:0;width:0;height:3px;background:var(--gold);transition:width .4s}
+.sec-card:hover{background:var(--navy-light)}
+.sec-card:hover::after{width:100%;left:0;right:auto}
+.sec-icon{width:54px;height:54px;border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.5rem;transition:all .3s;color:var(--gold)}
+.sec-card:hover .sec-icon{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.sec-name{font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:.7rem}
+.sec-desc{font-size:.83rem;color:rgba(255,255,255,.4);line-height:1.7;font-weight:300}
+.sec-arr{margin-top:1.5rem;color:var(--gold);font-size:1.1rem;display:inline-block;transition:transform .3s}
+.sec-card:hover .sec-arr{transform:translateX(-6px)}
+ 
+/* PORTFOLIO */
+.portfolio{background:var(--cream);color:var(--text-dark)}
+.port-head{display:flex;justify-content:space-between;align-items:flex-end;max-width:1200px;margin:0 auto 3rem}
+.port-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:1200px;margin:0 auto}
+.port-card{background:#fff;border:1px solid var(--cream-dark);padding:2rem;transition:all .3s;position:relative;overflow:hidden}
+.port-card::before{content:'';position:absolute;top:0;right:0;width:0;height:3px;background:var(--gold);transition:width .4s}
+.port-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.07)}
+.port-card:hover::before{width:100%;left:0;right:auto}
+.port-sector{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dark);margin-bottom:.7rem;font-weight:600}
+.port-co{font-size:1.05rem;font-weight:700;color:var(--text-dark);margin-bottom:.5rem}
+.port-desc{font-size:.82rem;color:var(--text-mid);line-height:1.6;font-weight:300}
+ 
+/* VISION */
+.vision{background:var(--navy);text-align:center;position:relative;overflow:hidden;padding:8rem 4rem}
+.vision-glow{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,168,76,.06) 0%,transparent 70%)}
+.vision-inner{position:relative;z-index:2;max-width:820px;margin:0 auto}
+.vis-quote{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.8vw,2.3rem);font-style:italic;color:rgba(255,255,255,.85);line-height:1.65;margin:2rem 0}
+.vis-div{width:60px;height:2px;background:var(--gold);margin:2rem auto}
+ 
+/* LEADERSHIP */
+.leadership{background:var(--navy-mid)}
+.lead-wrap{max-width:1000px;margin:3rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.lead-card{background:var(--navy);padding:2.5rem;text-align:center;border:1px solid rgba(201,168,76,.1);transition:all .3s}
+.lead-card:hover{border-color:rgba(201,168,76,.4);transform:translateY(-4px)}
+.lead-av{width:76px;height:76px;border:2px solid var(--gold);margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:var(--gold)}
+.lead-name{font-size:1rem;font-weight:700;color:#fff;margin-bottom:.4rem}
+.lead-title{font-size:.78rem;color:var(--gold);margin-bottom:.8rem;letter-spacing:1px}
+.lead-bio{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.6;font-weight:300}
+ 
+/* CONTACT */
+.contact{background:var(--cream);color:var(--text-dark)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;max-width:1200px;margin:0 auto}
+.contact-sub{color:var(--text-mid);line-height:1.9;font-weight:300;margin-top:1rem;margin-bottom:1.5rem}
+.c-details{display:flex;flex-direction:column;gap:1rem}
+.c-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:#fff;border:1px solid var(--cream-dark);font-size:.88rem;color:var(--text-mid);transition:border-color .3s}
+.c-item:hover{border-color:var(--gold)}
+.c-icon{width:36px;height:36px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.c-form{display:flex;flex-direction:column;gap:1.2rem}
+.f-group{display:flex;flex-direction:column;gap:.45rem}
+.f-label{font-size:.78rem;font-weight:600;color:var(--text-dark);letter-spacing:1px;text-transform:uppercase}
+.f-input,.f-ta{padding:.9rem 1.2rem;border:1px solid var(--cream-dark);background:#fff;font-family:'Tajawal',sans-serif;font-size:.9rem;color:var(--text-dark);outline:none;transition:border-color .3s;resize:none;direction:rtl;width:100%}
+.f-input:focus,.f-ta:focus{border-color:var(--gold)}
+ 
+footer{background:#070E16;padding:2.5rem 4rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(201,168,76,.15)}
+.ft-logo{display:flex;align-items:center;gap:1rem}
+.ft-em{width:34px;height:34px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;transform:rotate(45deg);font-size:.85rem;color:var(--gold);font-weight:900}
+.ft-em span{transform:rotate(-45deg);display:block}
+.ft-name{color:rgba(255,255,255,.5);font-size:.82rem}
+.ft-copy{color:rgba(255,255,255,.25);font-size:.75rem}
+.ft-links{display:flex;gap:2rem;list-style:none}
+.ft-links a{color:rgba(255,255,255,.35);text-decoration:none;font-size:.78rem;transition:color .3s}
+.ft-links a:hover{color:var(--gold)}
+ 
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+ 
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  section{padding:4rem 1.5rem}
+  .hero{padding:6rem 1.5rem 18rem}
+  .stats-bar{position:static;grid-template-columns:repeat(2,1fr);margin-top:2.5rem}
+  .about-wrap,.contact-wrap{grid-template-columns:1fr;gap:3rem}
+  .sectors-grid{grid-template-columns:1fr 1fr}
+  .port-grid{grid-template-columns:1fr 1fr}
+  .lead-wrap{grid-template-columns:1fr}
+  .nav-links{display:none}
+  footer{flex-direction:column;gap:1.5rem;text-align:center;padding:2rem 1.5rem}
+  .port-head{flex-direction:column;gap:1rem}
+}
+</style>
+</head>
+<body>
+ 
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-emblem"><span>ح</span></div>
+    <div class="logo-text">
+      مجموعة حمد بن راشد
+      <small>Hamad Bin Rashid Group</small>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#sectors">قطاعاتنا</a></li>
+    <li><a href="#portfolio">محفظتنا</a></li>
+    <li><a href="#leadership">القيادة</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <button class="nav-cta">استثمر معنا</button>
+</nav>
+ 
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <div class="hero-tag">منذ عام 1998</div>
+    <h1>مجموعة<br><span class="gold">حمد بن راشد</span></h1>
+    <p class="hero-sub">مجموعة استثمارية رائدة تدير محفظة متنوعة من الشركات والمشاريع عبر قطاعات التقنية والعقار والطاقة والخدمات المالية في دول الخليج والأسواق الدولية.</p>
+    <div class="hero-btns">
+      <a href="#sectors" class="btn-gold">استكشف قطاعاتنا</a>
+      <a href="#about" class="btn-ghost">تعرف علينا</a>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-n">+60</span><span class="stat-l">شركة تابعة</span></div>
+    <div class="stat"><span class="stat-n">25+</span><span class="stat-l">سنة من الخبرة</span></div>
+    <div class="stat"><span class="stat-n">12</span><span class="stat-l">دولة نشطون فيها</span></div>
+    <div class="stat"><span class="stat-n">8B+</span><span class="stat-l">درهم إجمالي الأصول</span></div>
+  </div>
+</section>
+ 
+<section class="about" id="about">
+  <div class="about-wrap">
+    <div class="reveal">
+      <div class="stag dark">من نحن</div>
+      <h2 class="sec-title" style="color:var(--text-dark)">ثلاثة عقود<br>من بناء المستقبل</h2>
+      <p class="about-text">تأسست مجموعة حمد بن راشد عام 1998 بهدف واضح: بناء مؤسسة استثمارية قادرة على المنافسة عالمياً مع الحفاظ على جذورها الخليجية وقيمها الأصيلة. منذ ذلك الحين، نمت المجموعة لتصبح واحدة من أبرز التكتلات الاستثمارية في منطقة الخليج العربي.</p>
+      <p class="about-text" style="margin-top:1rem">نؤمن بأن النجاح الحقيقي يُقاس بالأثر الذي نتركه في المجتمع والاقتصاد، لذا نوجّه استثماراتنا نحو القطاعات التي تُحدث فارقاً حقيقياً وتُسهم في تحقيق رؤية دول الخليج للتنويع الاقتصادي.</p>
+    </div>
+    <div class="reveal">
+      <div class="about-card">
+        <p class="quote">"نسعى دائماً إلى أن نكون شركاء في النمو لا مجرد مستثمرين، فالقيمة الحقيقية تُبنى بالثقة والشراكة طويلة الأمد."</p>
+        <div class="card-author">
+          <div class="avatar">حر</div>
+          <div>
+            <div class="au-name">حمد بن راشد آل مكتوم</div>
+            <div class="au-title">رئيس مجلس الإدارة والمؤسس</div>
+          </div>
+        </div>
+        <div class="corner"></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section class="sectors" id="sectors">
+  <div class="sec-head reveal">
+    <div class="stag center">قطاعاتنا</div>
+    <h2 class="sec-title">استثمار عبر القطاعات الحيوية</h2>
+    <p style="color:rgba(255,255,255,.4);font-size:.9rem;font-weight:300;margin-top:.5rem">محفظة متنوعة تغطي أهم القطاعات الاستراتيجية</p>
+  </div>
+  <div class="sectors-grid">
+    <div class="sec-card reveal">
+      <div class="sec-icon">🏗️</div>
+      <div class="sec-name">العقارات والتطوير</div>
+      <div class="sec-desc">مشاريع سكنية وتجارية وفندقية في الإمارات وخارجها بمعايير تصميم عالمية.</div>
+      <span class="sec-arr">←</span>
+    </div>
+    <div class="sec-card reveal">
+      <div class="sec-icon">💡</div>
+      <div class="sec-name">التقنية والابتكار</div>
+      <div class="sec-desc">الاستثمار في الشركات الناشئة والتقنية المالية وحلول الذكاء الاصطناعي.</div>
+      <span class="sec-arr">←</span>
+    </div>
+    <div class="sec-card reveal">
+      <div class="sec-icon">⚡</div>
+      <div class="sec-name">الطاقة المتجددة</div>
+      <div class="sec-desc">مشاريع الطاقة الشمسية وتقنيات تخزين الطاقة وحلول الاستدامة البيئية.</div>
+      <span class="sec-arr">←</span>
+    </div>
+    <div class="sec-card reveal">
+      <div class="sec-icon">🏥</div>
+      <div class="sec-name">الرعاية الصحية</div>
+      <div class="sec-desc">مستشفيات وعيادات متخصصة وتقنيات طبية حديثة لخدمة المجتمع الخليجي.</div>
+      <span class="sec-arr">←</span>
+    </div>
+    <div class="sec-card reveal">
+      <div class="sec-icon">📈</div>
+      <div class="sec-name">الخدمات المالية</div>
+      <div class="sec-desc">استثمارات في البنوك وشركات التأمين وصناديق الثروة والإدارة المالية.</div>
+      <span class="sec-arr">←</span>
+    </div>
+    <div class="sec-card reveal">
+      <div class="sec-icon">🛳️</div>
+      <div class="sec-name">اللوجستيات والنقل</div>
+      <div class="sec-desc">شبكة لوجستية متكاملة تربط موانئ الخليج بأسواق أوروبا وآسيا وأفريقيا.</div>
+      <span class="sec-arr">←</span>
+    </div>
+  </div>
+</section>
+ 
+<section class="portfolio" id="portfolio">
+  <div class="port-head reveal">
+    <div>
+      <div class="stag dark">محفظتنا الاستثمارية</div>
+      <h2 class="sec-title" style="color:var(--text-dark)">شركاتنا وأعمالنا</h2>
+    </div>
+    <a href="#" class="btn-gold" style="flex-shrink:0">عرض الكل</a>
+  </div>
+  <div class="port-grid">
+    <div class="port-card reveal"><div class="port-sector">العقارات</div><div class="port-co">راشد للتطوير العمراني</div><div class="port-desc">تطوير مجمعات سكنية فاخرة في دبي وأبوظبي والشارقة.</div></div>
+    <div class="port-card reveal"><div class="port-sector">التقنية</div><div class="port-co">نور تك</div><div class="port-desc">منصة ذكاء اصطناعي لتحسين سلاسل التوريد في قطاع التجزئة.</div></div>
+    <div class="port-card reveal"><div class="port-sector">الطاقة</div><div class="port-co">الخليج للطاقة الشمسية</div><div class="port-desc">مشاريع طاقة شمسية بطاقة إنتاجية تتجاوز 500 ميغاواط.</div></div>
+    <div class="port-card reveal"><div class="port-sector">الصحة</div><div class="port-co">مجموعة الرعاية المتحدة</div><div class="port-desc">شبكة مستشفيات ومراكز تخصصية تخدم أكثر من مليون مريض سنوياً.</div></div>
+    <div class="port-card reveal"><div class="port-sector">المال والأعمال</div><div class="port-co">بيت الاستثمار الخليجي</div><div class="port-desc">شركة إدارة أصول تدير محافظ تتجاوز 2 مليار دولار.</div></div>
+    <div class="port-card reveal"><div class="port-sector">اللوجستيات</div><div class="port-co">الخط الذهبي للشحن</div><div class="port-desc">شركة شحن وتوزيع متخصصة في تجارة الخليج مع دول آسيا.</div></div>
+    <div class="port-card reveal"><div class="port-sector">التعليم</div><div class="port-co">أكاديمية المستقبل</div><div class="port-desc">مؤسسة تعليمية متعددة الفروع بمناهج دولية معتمدة.</div></div>
+    <div class="port-card reveal"><div class="port-sector">الضيافة</div><div class="port-co">فنادق الأمارة</div><div class="port-desc">سلسلة فنادق فاخرة بتصاميم مستوحاة من التراث العربي.</div></div>
+  </div>
+</section>
+ 
+<section class="vision">
+  <div class="vision-glow"></div>
+  <div class="vision-inner reveal">
+    <div class="stag center">رؤيتنا</div>
+    <h2 class="sec-title" style="font-size:2.3rem">بناء اقتصاد المستقبل<br>من قلب الخليج</h2>
+    <div class="vis-div"></div>
+    <p class="vis-quote">"نؤمن بأن الخليج العربي قادر على أن يكون مركزاً عالمياً للاقتصاد المعرفي والابتكار، ونعمل يومياً لتحقيق هذه الرؤية من خلال استثماراتنا وشراكاتنا الدولية."</p>
+    <p style="color:rgba(255,255,255,.35);font-size:.82rem;letter-spacing:2px">— حمد بن راشد آل مكتوم، المؤسس والرئيس</p>
+  </div>
+</section>
+ 
+<section class="leadership" id="leadership">
+  <div style="text-align:center;max-width:580px;margin:0 auto" class="reveal">
+    <div class="stag center">فريق القيادة</div>
+    <h2 class="sec-title">قيادة بخبرة دولية</h2>
+  </div>
+  <div class="lead-wrap">
+    <div class="lead-card reveal">
+      <div class="lead-av">حر</div>
+      <div class="lead-name">حمد بن راشد آل مكتوم</div>
+      <div class="lead-title">رئيس مجلس الإدارة والمؤسس</div>
+      <div class="lead-bio">رجل أعمال إماراتي بخبرة تتجاوز 30 عاماً في الاستثمار وإدارة المؤسسات الكبرى على المستوى الإقليمي والدولي.</div>
+    </div>
+    <div class="lead-card reveal">
+      <div class="lead-av">مع</div>
+      <div class="lead-name">محمد العمادي</div>
+      <div class="lead-title">الرئيس التنفيذي للمجموعة</div>
+      <div class="lead-bio">قاد عمليات التوسع الإقليمي وأشرف على إتمام صفقات استثمارية كبرى في أوروبا وآسيا.</div>
+    </div>
+    <div class="lead-card reveal">
+      <div class="lead-av">سح</div>
+      <div class="lead-name">سارة الحمادي</div>
+      <div class="lead-title">المدير المالي للمجموعة</div>
+      <div class="lead-bio">خبرة تتجاوز 15 عاماً في المصرفية الاستثمارية لدى كبرى البنوك العالمية وإدارة الأصول.</div>
+    </div>
+  </div>
+</section>
+ 
+<section class="contact" id="contact">
+  <div class="contact-wrap">
+    <div class="reveal">
+      <div class="stag dark">تواصل معنا</div>
+      <h2 class="sec-title" style="color:var(--text-dark)">نرحب بشراكاتكم الاستثمارية</h2>
+      <p class="contact-sub">نسعد بالتواصل مع الشركاء والمستثمرين الذين يشاركوننا رؤيتنا في بناء مستقبل اقتصادي مزدهر لمنطقة الخليج والعالم العربي.</p>
+      <div class="c-details">
+        <div class="c-item"><div class="c-icon">📍</div>برج حمد، شارع الشيخ زايد، دبي، الإمارات العربية المتحدة</div>
+        <div class="c-item"><div class="c-icon">📞</div>+971 4 XXX XXXX</div>
+        <div class="c-item"><div class="c-icon">✉️</div>info@hamadbinrashidgroup.ae</div>
+        <div class="c-item"><div class="c-icon">🌐</div>www.hamadbinrashidgroup.ae</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="c-form">
+        <div class="f-group"><label class="f-label">الاسم الكامل</label><input type="text" class="f-input" placeholder="أدخل اسمك الكامل"></div>
+        <div class="f-group"><label class="f-label">البريد الإلكتروني</label><input type="email" class="f-input" placeholder="email@example.com" dir="ltr"></div>
+        <div class="f-group"><label class="f-label">الجهة أو الشركة</label><input type="text" class="f-input" placeholder="اسم الشركة أو المؤسسة"></div>
+        <div class="f-group"><label class="f-label">تفاصيل الاستفسار</label><textarea class="f-ta" rows="5" placeholder="اكتب رسالتك هنا..."></textarea></div>
+        <button class="btn-gold" style="width:100%;font-size:1rem;border:none;cursor:pointer">إرسال الاستفسار</button>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<footer>
+  <div class="ft-logo">
+    <div class="ft-em"><span>ح</span></div>
+    <span class="ft-name">مجموعة حمد بن راشد &nbsp;|&nbsp; Hamad Bin Rashid Group</span>
+  </div>
+  <span class="ft-copy">© 2024 جميع الحقوق محفوظة</span>
+  <ul class="ft-links">
+    <li><a href="#">سياسة الخصوصية</a></li>
+    <li><a href="#">الشروط والأحكام</a></li>
+    <li><a href="#">الاستدامة</a></li>
+  </ul>
+</footer>
+ 
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+ 
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').style.padding = window.scrollY > 60 ? '0.75rem 4rem' : '1.2rem 4rem';
+});
+</script>
+</body>
+</html>
+ 
